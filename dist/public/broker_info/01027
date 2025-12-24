@@ -1,0 +1,29 @@
+[broker]
+	id = 01027
+	name = 瑞达期货
+	api=ctp
+	<auth_work>
+		<trade>
+			addr = "tcp://140.206.241.131:35205"
+		</trade>
+		<quote>
+			addr = "tcp://140.206.241.131:35213"
+		</quote>
+	</auth_work>
+[auth]
+        <CSFT>
+		Account = "p58dpKdJQXEyQZBxZtal2K=="
+		pwd = "LNLv85OJ9s3sD53i6I4f7a=="
+        </CSFT>
+        <CFFT>
+		Account = "p58dpKdJQXEyQZBxZtal2K=="
+		pwd = "LNLv85OJ9s3sD53i6I4f7a=="
+        </CFFT>
+        <RFFT>
+		Account = "p58dpKdJQXEyQZBxZtal2K=="
+		pwd = "LNLv85OJ9s3sD53i6I4f7a=="
+        </RFFT>
+        <RSFT>
+		Account = "p58dpKdJQXEyQZBxZtal2K=="
+		pwd = "LNLv85OJ9s3sD53i6I4f7a=="
+	</RSFT>

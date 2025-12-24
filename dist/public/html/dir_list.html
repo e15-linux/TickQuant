@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html style="height: 100%;margin-top:0;margin-bottom:0;">
+<head>
+    <script type="text/javascript" charset="utf8" src="/$efg$/js/jquery/jquery.js"></script>
+    <link href="/$efg$/js/jquery/plugins/easyui/themes/bootstrap/easyui.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" charset="utf8" src="/$efg$/js/jquery/plugins/easyui/jquery.easyui.min.js"></script>
+    <script type="text/javascript" charset="utf8" src="/$efg$/js/e15/grid_view.js"></script>
+    <script type="text/javascript" charset="utf8" src="/$efg$/js/jquery/plugins/easyui/datagrid-filter.js"></script>
+
+    <script type="text/javascript" charset="utf8" src="/$efg$/js/pub/jszip.min.js"></script>
+    <script type="text/javascript" charset="utf8" src="/$efg$/html/dir.js"></script>
+    <script type="text/javascript">
+        //<!--:e15_dyna:v:dir_url:-->
+    </script>
+</head>
+
+<body style="height: 100%;margin-top:0;margin-bottom:0;">
+<div class="easyui-layout" style="width: 100%;height:100%;">
+    <div data-options="region:'north'" style="height:70px">
+        <h1>Index of <a href="javascript:;" ><b id="url_path"></b></a> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="javascript:;" onclick="zip_download()">打包下载(不含子目录)</a> </h1>
+    </div>
+    <div data-options="region:'center',iconCls:'icon-ok'" style="width:100%;">
+        <table id="filelist" style="table-layout: fixed; width: 100%;height:98%;"></table>
+    </div>
+</div>
+</body>
+</html>
+
+

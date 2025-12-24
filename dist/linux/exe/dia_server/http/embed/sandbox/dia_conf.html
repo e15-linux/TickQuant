@@ -1,0 +1,29 @@
+<div style="height: 100%;width:100%;display: flex;flex-direction: column;">
+    <table style="table-layout: fixed; width: 100%;">
+        <tr>
+            <td style="width:100px;"><b>主图数据</b></td>
+            <td >
+                <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-add',plain:true" onclick="do_dia_add('#dia_data')" >添加</a>	
+                <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-remove',plain:true" onclick="do_dia_del('#dia_data')" >删除</a>
+                
+            </td>
+        </tr>
+    </table>
+    <table id="dia_data" style="width:100%;"></table>
+
+    <table style="table-layout: fixed; width: 100%;">
+        <tr>
+            <td style="width:100px;"><b>指标数据</b></td>
+            <td >
+                <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-add',plain:true" onclick="do_dia_add('#dia_tag')" >添加</a>	
+                <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-remove',plain:true" onclick="do_dia_del('#dia_tag')" >删除</a>
+            </td>
+        </tr>
+    </table>
+    <table id="dia_tag" style="width:100%;" ></table>
+    
+    <hr><b>配置文件</b></hr>
+    <div style="flex:1">
+        <textarea id="dia_json"  style="width:95%;height:95%;border:1px solid #ccc;"></textarea>
+    </div>
+</div>

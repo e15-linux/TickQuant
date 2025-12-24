@@ -1,0 +1,44 @@
+<div id="main_tabs" class="easyui-tabs" style="width:100%;height:100%;margin:0;padding: 0;" data-options="onSelect:on_tab_change">
+    <!-- 策略信号的界面布局 -->
+    <div title="策略信号" style="width:100%;height:100%;margin:0;padding: 0;">
+        <div id="strategy_pos_tb" style="width:100%;height:32px;padding: 0;margin:0;">
+            <table style="table-layout: fixed; width: 100%;">
+                <tr>
+                    <td style="width:40px;"><b>持仓</b></td>
+                    <td ><b id="selected_pos"></b></td>
+                    <td style="width:200px;">
+                        <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-remove',plain:true" onclick="close_task(false)">平仓</a>
+                        <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-add',plain:true" onclick="reopen_task(false)">补仓</a>
+                        <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-cancel',plain:true" onclick="clear_task(false)">清仓</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table id="strategy_pos" style="table-layout: fixed;width: 100%;height: 100%;" ></table>
+    </div>
+    <!-- 策略配置界面 -->
+    <div title="策略配置" style="width:100%;height:100%;margin:0;padding: 0;">
+        <table id="strategy_list" style="width:100%" ></table>
+    </div>
+    <!-- 交易服务器/账号/持仓 -->
+    <div title="账户信息" style="width:100%;height:100%;">
+        <div id="user_tb" style="height:38px;width:100%;" >
+            <b>账户列表</b>
+            <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-add',plain:true" onclick="trade_append('#user_list','#user_add_win')">新增</a>
+            <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-remove',plain:true" onclick="trade_remove('#user_list')">删除</a>
+        </div>
+        <table id="user_list" style="table-layout: fixed;width:100%;height: 50%;" ></table>
+        <div id="tradeS_tb" style="table-layout: fixed;height:38px;width:100%;" >
+            <b>交易服务器列表</b>
+            <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-add',plain:true" onclick="trade_append('#traderS_list','#trade_add_win')">新增</a>
+            <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-remove',plain:true" onclick="trade_remove('#traderS_list')">删除</a>
+        </div>
+        <table id="traderS_list" style="table-layout: fixed;width:100%;height: 50%;"></table>
+    </div>
+    <div title="合约信息" style="width:100%;height:100%;">
+        <table id="insturment_list" style="table-layout: fixed;width:100%;height:100%;"></table>
+    </div>
+    <div title="策略回测" style="width:100%;height:100%;">
+        <!--:e15_dyna:f:backtest:-->
+    </div>
+</div>

@@ -1,0 +1,16 @@
+[broker]
+	id = 8888
+	name = OPENCTP
+	api=openctp
+
+	<ctp>
+
+	</ctp>
+	<7*24>
+		<trade>
+			addr = "tcp://121.37.80.177:20002"
+		</trade>
+		<quote>
+			addr = "tcp://121.37.80.177:20004"
+		</quote>
+	</7*24>

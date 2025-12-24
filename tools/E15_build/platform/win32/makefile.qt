@@ -1,0 +1,61 @@
+REAL_LINK_FLAG=
+REAL_LINK_CC= @echo 
+REAL_LINK_TYPE= error
+REAL_LINK_LIB= "unknown PROJECT_TYPE" $(PROJECT_TYPE)
+REAL_LINK_DLL=
+REAL_RANLIB=
+REAL_LIB_NAME=
+REAL_SYMBOL_SONAME=
+
+REAL_LINK_TYPE=
+REAL_LINK_CC= $(PROJECT_AR)
+REAL_RANLIB= ranlib
+REAL_LIB_NAME= $(PROJECT_OBJ)
+REAL_LINK_LIB=
+
+QT_obj_h := $(QT_ui:%.ui=%.h)
+QT_obj_h_NODIR := $(notdir $(QT_obj_h))
+QT_obj_h1 := $(PROJECT_OUT_PATH)/qt/moc_predefs.h $(addprefix $(PROJECT_OUT_PATH)/qt/ui_,$(QT_obj_h_NODIR) )
+
+QT_obj_res := $(QT_qrc:%.qrc=%.cpp)
+QT_obj_res_NODIR := $(notdir $(QT_obj_res))
+QT_obj_res1 := $(addprefix $(PROJECT_OUT_PATH)/qt/qrc_,$(QT_obj_res_NODIR) )
+
+QT_obj_moc := $(QT_moc:%.h=%.cpp)
+QT_obj_moc_NODIR := $(notdir $(QT_obj_moc))
+QT_obj_moc_cpp := $(addprefix $(PROJECT_OUT_PATH)/qt/moc_,$(QT_obj_moc_NODIR) )
+
+QT_obj_moc_obj := $(QT_obj_moc_cpp:%.cpp=%.o)
+QT_obj_res_obj := $(QT_obj_res1:%.cpp=%.o)
+
+
+all : $(QT_objs)
+
+ifneq ($(strip $(QT_objs)),)
+$(QT_objs) : $(QT_dep) $(QT_obj_h1) $(QT_obj_res1) $(QT_obj_moc_cpp) $(QT_obj_moc_obj) $(QT_obj_res_obj)
+	@echo $(QT_obj_h1)
+	@echo $(QT_obj_moc1)
+	@echo $(QT_obj_res1)
+	$(REAL_LINK_CC) $(REAL_LINK_FLAG) $(REAL_LINK_TYPE) $@ $(QT_obj_moc_obj) $(QT_obj_res_obj)  $(REAL_LINK_LIB) $(REAL_LINK_DLL)
+	$(REAL_RANLIB) $@
+endif
+
+
+
+#$(QT_ui) $(QT_h) $(QT_qrc) $(QT_obj_h1) $(QT_obj_moc1) $(QT_obj_res1)
+
+
+.PHONY: depend
+depend: $(QT_dep)
+	@echo "Dependencies are now up-to-date"
+
+$(QT_dep) : $(QT_ui) $(QT_h) $(QT_qrc)
+	@sh $(e15_tool)/sh/qt.sh "$(PROJECT_CXX)" "$(QT_objs)" "$@" "/usr/lib32/qt5/bin/" "/usr/lib32/qt5/" "$(PROJECT_OUT_PATH)" "$(PROJECT_INCLUDE_X) " "$(QT_FILES_DIR_X)" "$(PLATFORM_DEF) $(PROJECT_DEF)"
+
+-include $(QT_dep)
+
+
+.PHONY: clean
+clean: 
+	@-rm -rf $(PROJECT_OUT_PATH)/qt/*
+

@@ -1,0 +1,55 @@
+<div id="instrument_select_win" title="合约/品种选择" class="easyui-window" data-options="modal:true,closed:true" style="width:320px;height:450px;">
+	<table id="pis_id" class="easyui-treegrid" style="width:100%;height:300px" >
+	</table>
+	<div >
+		<div>
+			<input id="pis_buy" class="easyui-numberspinner"  value="0" tabindex="1" data-options="label:'多仓:',labelPosition:'left',labelWidth:35,min:0" width="100">
+			<input id="pis_sell" class="easyui-numberspinner" value="0" tabindex="2" data-options="label:'空仓:',labelPosition:'left',labelWidth:35,min:0" width="100">
+			<input id="pis_over" class="easyui-numberspinner" value="0" tabindex="3" data-options="label:'加仓:',labelPosition:'left',labelWidth:35,min:0" width="100">
+		</div>
+		<hr>
+		<div  style="text-align:right;padding:5px 0 0;">
+			<a class="easyui-linkbutton" data-options="iconCls:'icon-ok'" href="javascript:void(0)" onclick="check_pis_window_close('#instrument_select_win')" style="width:80px">确定</a>
+			<a class="easyui-linkbutton" data-options="iconCls:'icon-cancel'" href="javascript:void(0)" onclick="$('#instrument_select_win').window('close')" style="width:80px">取消</a>	
+		</div>
+	</div>	
+</div>
+
+
+<div id="trade_add_win" title="添加交易服务器" class="easyui-window" data-options="modal:true,closed:true" style="width:320px;height:250px;">
+	<table  >
+		<tr>
+			<td>站点</td>
+			<td><input id="trade_luser" ></td>
+		</tr>
+		<tr>
+			<td>密码</td>
+			<td><input type="password" id="trade_lpwd" ></td>
+		</tr>
+		<tr>
+			<td>连接模式(主动/被动)</td>
+			<td>
+				<select class="easyui-combobox" id="trade_cm" style="width:100%;">
+					<option value="m">主动</option>
+					<option value="s">被动</option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<td>地址</td>
+			<td><input id="trade_ip" ></td>
+		</tr>
+		<tr>
+			<td>端口</td>
+			<td><input id="trade_port" ></td>
+		</tr>
+	</table>
+	<div  style="text-align:right;padding:5px 0 0;">
+		<a class="easyui-linkbutton" data-options="iconCls:'icon-ok'" href="javascript:void(0)" onclick="check_trade_win_close('#trade_add_win')" style="width:80px">确定</a>
+		<a class="easyui-linkbutton" data-options="iconCls:'icon-cancel'" href="javascript:void(0)" onclick="$('#trade_add_win').window('close')" style="width:80px">取消</a>	
+	</div>
+</div>
+<div id="user-mm1" style="width:100px;"  data-options="onClick:user_menuHandler">
+	<div name="logout">登出</div>
+	<div name="changepwd">修改密码</div>
+</div>

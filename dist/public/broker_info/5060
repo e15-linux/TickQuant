@@ -1,0 +1,74 @@
+[broker]
+	id = 5060
+	name = 一德期货
+	api=ctp
+	<default>
+/*
+		<trade>
+			addr = "tcp://front1.ctp.ydqh.cn:41205"
+		</trade>
+		<quote>
+			addr = "tcp://front1.ctp.ydqh.cn:41213"
+		</quote>
+*/
+		<trade>
+			addr = "tcp://10.220.1.17:51205"
+		</trade>
+		<quote>
+			addr = "tcp://10.220.1.17:51213"
+		</quote>
+
+	</default>
+	<二席>
+		<trade>
+			addr = "tcp://front1.ctp.ydqh.cn:41205"
+		</trade>
+		<quote>
+			addr = "tcp://front1.ctp.ydqh.cn:41213"
+		</quote>
+	</二席>
+	<auth_work>
+		<trade>
+			addr = "tcp://180.166.38.165:51205"
+		</trade>
+		<quote>
+			addr = "tcp://180.166.38.165:51213"
+		</quote>
+	</auth_work>
+	<auth_vpn>
+		<trade>
+			addr = "tcp://10.220.1.17:51205"
+		</trade>
+		<quote>
+			addr = "tcp://10.220.1.17:51213"
+		</quote>
+	</auth_vpn>
+
+	<auth_test>
+		<trade>
+			addr = "tcp://60.30.92.146:41209"
+		</trade>
+		<quote>
+			addr = "tcp://60.30.92.146:41219"
+		</quote>
+	</auth_test>
+
+[auth]
+        <CFFT>
+		    Account = "p58dpKdJQZ+Os769m1C="
+		    pwd = "hREOGKybBxqeYc3lxf/n4K=="
+        </CFFT>
+	<RFFT>
+		Account = "dbLiaWLQ0GB5kt6zMg4F"
+		pwd = "tUsuTvITqOOehbEizibF+6=="
+	</RFFT>
+    <twx_test>
+		Account = "p58dpKdJQWO1+xNPg7Y0tvm6AK=="
+		pwd = "5SZesS9P2ACQMFOlR+4M6q=="
+	</twx_test>
+	<twx_work>
+		Account = "p58dpKdJQWO1+xNPg7Y0tvm6AK=="
+		pwd = "dQDuHD8V/3sg8R6YQsJft6=="
+	</twx_work>
+
+

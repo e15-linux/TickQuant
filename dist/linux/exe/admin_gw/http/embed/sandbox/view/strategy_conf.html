@@ -1,0 +1,34 @@
+<div style="width:100%;height:100%;background-color:blue;"   id="strategy_config" class="easyui-layout" data-options="fit:true">
+    <div data-options="region:'north',split:true,collapsible:false" style="width:100%;height:160px;">
+        <div id="strategy_ctrl_tb" style="width:100%;height:32px">
+            <table style="table-layout: fixed; width: 100%;">
+                <tr>
+                    <td style="width:150px;"><b>策略总控</b></td>
+                    <td style="width:140px"></td>
+                    <td style="width:150px;">
+                        <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-save',plain:true" onclick="strategy_ctrl('#strategy_ctrl')" >提交</a>
+                        <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-undo',plain:true" onclick="grid_reject('#strategy_ctrl')">撤销</a>		
+                    </td>
+                    <td style="width:100%"></td>
+                </tr>
+            </table>
+        </div>				
+        <table id="strategy_ctrl" style="height:100%" rownumbers="true" ></table>
+    </div>
+    <div data-options="region:'center',split:true,collapsible:false,fit:true" >
+        <div id="strategy_ctrl_p_tb" style="width:100%;height:32px;padding: 0;margin:0;">
+            <table style="table-layout: fixed; width: 100%;">
+                <tr>
+                    <td style="width:150px;"><b>品种/合约级别控制</b></td>
+                    <td style="width:300px;">
+                        <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-add',plain:true" onclick="show_instrument_select()" >添加</a>
+                        <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-remove',plain:true" onclick="grid_removeit('#strategy_ctrl_pi')" >删除</a>
+                        <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-save',plain:true" onclick="strategy_ctrl_p('#strategy_ctrl_pi')" >提交</a>
+                        <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-undo',plain:true" onclick="grid_reject('#strategy_ctrl_pi')">撤销</a>		
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <table id="strategy_ctrl_pi" style="height:100%" ></table>
+    </div>
+</div>

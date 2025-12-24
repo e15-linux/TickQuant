@@ -1,0 +1,23 @@
+[engine]
+	market = 4
+	depth=libE15_store_mysqlD.so
+//	depth=libE15_store_sqliteD.so
+//	depth=libE15_store_distributedD.so
+
+
+[sqlite]
+	<tick>
+		root_path = "/tmp/depth/"
+	</tick>
+	<dia>
+		root_path = "/data/dia/"
+	</dia>
+
+[mysql]
+	<tick>
+		host = 192.168.115.116
+		port = 3307
+		user = data_read
+		pwd = "123456"
+		db_prefix = "cn_cta"
+	</tick>

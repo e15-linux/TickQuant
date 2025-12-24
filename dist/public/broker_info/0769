@@ -1,0 +1,22 @@
+[broker]
+	id = 0769
+	name = 东莞期货
+	api=ctp
+	<default>
+		<trade>
+			addr = "cp://10.9.68.1:51205"
+		</trade>
+		<quote>
+			addr = "tcp://116.228.171.216:52215"
+		</quote>
+	</default>
+
+[auth]
+        <CFFT>
+		Account = "p58dpKdJQXElmcxhh3Jv96myaK=="
+		pwd = "/5nY4xjyz20wn4YSdFaCC6=="
+        </CFFT>
+        <RFFT>
+		Account = "p58dpKdJQXElmcxhh3Jv96myaK=="
+		pwd = "/5nY4xjyz20wn4YSdFaCC6=="
+        </RFFT>

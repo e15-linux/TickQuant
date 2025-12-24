@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>策略服务器</title>
+	<!-- <meta http-equiv="x-ua-compatible" content="IE=edge;text/html; charset=utf-8" >
+	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" > -->
+	<!-- <html xmlns="http://www.w3.org/1999/xhtml"> -->
+
+	<link href="/$efg$/js/jquery/jquery-ui.css" rel="stylesheet" type="text/css" />
+	<link rel="stylesheet" type="text/css" href="/$efg$/js/dt/dataTables.dataTables.min.css">
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/jquery/jquery.js"></script>
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/jquery/jquery-ui.min.js"></script>
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/dt/dataTables.min.js"></script>
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/dt/dataTables.select.min.js"></script>
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/e15/value.js"></script>
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/e15/stock_data.js"></script>
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/e15/kline.js"></script>
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/echarts/dist/echarts.min.js"></script>
+	<script type="text/javascript" charset="utf8" src="ws.js"></script>
+
+    <style>  
+        .container {  
+            width: 100%;  /* 宽度自适应屏幕 */  
+            height: 100%; /* 高度自适应屏幕 */  
+            margin: 0 auto;  /* 上下边距为自动，左右边距为自动 */  
+            justify-content: center; /* 子元素水平居中 */  
+            align-items: center; /* 子元素垂直居中 */  
+        }；
+		.full-screen {  
+            position: absolute; /* 绝对定位 */  
+            top: 0; /* 顶部距离为 0 */  
+            left: 0; /* 左侧距离为 0 */  
+            width: 100%; /* 宽度为屏幕宽度的 100% */  
+            height: 100%; /* 高度为屏幕高度的 100% */  
+            background-color: #000; /* 黑色背景 */  
+        }
+    </style> 
+
+</head>
+
+<script type="text/javascript">
+	$(document).ready(function()
+	{
+        $('#main').load('main');
+	});
+
+	ws_load();
+</script>
+
+<body style="height: 100%;width:100%; margin: 0">
+
+<div  style="height: 100%;width:100%">
+<table  style="height: 100%;width:100%" >
+<tr style="background-color:wheat;width:100%" >
+	<td style="width:10%">
+		<div >
+			<b id="title" ></b>&nbsp;&nbsp;&nbsp;
+		</div>
+	</td>
+	<td style="width:10%">
+		websocket:<em id="ws_status">unknow</em>
+	</td>
+	<td style="overflow:auto">
+		<div id="user">&nbsp;</div>
+	</td>
+</tr>
+<tr style="height: 100%">
+	<td colspan="4"  style="height: 100%">
+		<div id="main"  style="height: 100%;width:100%"></div>
+	</td>
+</tr>
+</table>
+
+</div>
+
+</body>
+</html>

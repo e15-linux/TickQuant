@@ -1,0 +1,35 @@
+export PLATFORM_LINK_DIR=
+export PLATFORM_LINK_DIR_DEBUG= 
+export PLATFORM_LINK_DIR_RELEASE= 
+
+
+#工程需要链接的其他动态库
+export PLATFORM_IMPORT_DLL=
+export PLATFORM_DEF= -DWIN32
+
+# debug 工程需要链接的其他静态库文件列表
+export PLATFROM_IMPORT_LIB_DEBUG=
+export PLATFROM_IMPORT_LIB_RELEASE=
+
+ifeq ($(PROJECT_TYPE),so)
+export PROJECT_TYPE=dll
+endif
+
+PLATFORM_INCLUDE = /usr/i686-w64-mingw32/sys-root/mingw/include/gtk-3.0 \
+		/usr/i686-w64-mingw32/sys-root/mingw/include/at-spi2-atk/2.0 \
+		/usr/i686-w64-mingw32/sys-root/mingw/include/gtk-3.0 \
+		/usr/i686-w64-mingw32/sys-root/mingw/include/gio-unix-2.0/ \
+		/usr/i686-w64-mingw32/sys-root/mingw/include/cairo \
+		/usr/i686-w64-mingw32/sys-root/mingw/include/pango-1.0 \
+		/usr/i686-w64-mingw32/sys-root/mingw/include/harfbuzz \
+		/usr/i686-w64-mingw32/sys-root/mingw/include/pango-1.0 \
+		/usr/i686-w64-mingw32/sys-root/mingw/include/atk-1.0 \
+		/usr/i686-w64-mingw32/sys-root/mingw/include/cairo \
+		/usr/i686-w64-mingw32/sys-root/mingw/include/pixman-1 \
+		/usr/i686-w64-mingw32/sys-root/mingw/include/freetype2 \
+		/usr/i686-w64-mingw32/sys-root/mingw/include/libdrm \
+		/usr/i686-w64-mingw32/sys-root/mingw/include/libpng16 \
+		/usr/i686-w64-mingw32/sys-root/mingw/include/gdk-pixbuf-2.0 \
+		/usr/i686-w64-mingw32/sys-root/mingw/include/libpng16 \
+		/usr/i686-w64-mingw32/sys-root/mingw/include/glib-2.0 \
+		/usr/i686-w64-mingw32/sys-root/mingw/lib/glib-2.0/include

@@ -1,0 +1,48 @@
+[broker]
+	id = 9999
+	name = 上期模拟
+	api=simnow
+
+	<ctp>
+		<trade>
+			addr = "tcp://182.254.243.31:30001"
+		</trade>
+		<quote>
+			addr = "tcp://182.254.243.31:30011"
+		</quote>
+		<addr>
+			trade="tcp://182.254.243.31:30002"
+			quote="tcp://182.254.243.31:30012"
+		</addr>
+		<addr>
+			trade="tcp://182.254.243.31:30003"
+			quote="tcp://182.254.243.31:30013"
+		</addr>
+	</ctp>
+	<7*24>
+		<addr>
+			trade="tcp://182.254.243.31:40001"
+			quote="tcp://182.254.243.31:40011"
+		</addr>
+	</7*24>
+	<default>
+		<addr>
+			trade="tcp://182.254.243.31:30001"
+			quote="tcp://182.254.243.31:30011"
+		</addr>
+		<addr>
+			trade="tcp://182.254.243.31:30002"
+			quote="tcp://182.254.243.31:30012"
+		</addr>
+		<addr>
+			trade="tcp://182.254.243.31:30003"
+			quote="tcp://182.254.243.31:30013"
+		</addr>
+	</default>
+
+[auth]
+        <CFFT>
+            Account = "simnow_client_test"
+            pwd = "0000000000000000"
+        </CFFT>
+

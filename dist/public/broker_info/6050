@@ -1,0 +1,40 @@
+[broker]
+	id = 6050
+	name = 测试
+	api=ctp
+	<default>
+		<trade>
+			addr = "tcp://183.2.185.160:41305"
+		</trade>
+		<quote>
+			addr = "tcp://183.2.185.160:41313"
+		</quote>
+	</default>
+
+[auth]
+        <CSFT>
+                Account = "p58dpKdJQYLbJSWHAVC="
+                pwd = "y3y1zy4kXx0xEMXp5nEsIa=="
+        </CSFT>
+        <CFFT>
+		Account = "dbLoTXJQs21caCINEi9s"
+		pwd = "dPFTm1GvPIGMkfieeD1mTq=="
+
+#                Account = "p58dpKdJQZ+Os769m1C="
+#                pwd = "1LWhyADxD+ifEcKMoXexgK=="
+
+        </CFFT>
+        <RFFT>
+		Account = "dbLoTXJQs21caCINEi9s"
+		pwd = "dPFTm1GvPIGMkfieeD1mTq=="
+#                Account = "dbLiaWLQ0GB5kt6zMg4F"
+#                pwd = "oJFIYuUbmvrzZYTwwS5rS6=="
+        </RFFT>
+        <RSFT>
+                Account = "dbLiaWLQ0GBkVMZ6nu/c"
+                pwd = "HpHIZsTC72D14XAaj4cgPK=="
+	</RSFT>
+	<test>
+		Account = "dbLoTXJQs21caCINEi9s"
+		pwd = "dPFTm1GvPIGMkfieeD1mTq=="
+	</test>

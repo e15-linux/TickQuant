@@ -1,0 +1,12 @@
+export PLATFROM_LINK_DIR=
+export PLATFROM_LINK_DIR_DEBUG=
+export PLATFROM_LINK_DIR_RELEASE=
+#工程需要链接的其他动态库
+export PLATFORM_IMPORT_DLL=
+export PLATFORM_DEF= -DWIN32
+
+# debug 工程需要链接的其他静态库文件列表
+export PLATFROM_IMPORT_LIB_DEBUG=
+export PLATFROM_IMPORT_LIB_RELEASE=
+
+export PROJECT_TYPE=dll

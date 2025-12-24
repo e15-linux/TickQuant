@@ -1,0 +1,112 @@
+######################################################################
+#--------------以下内容不需要修改------------------------------------#
+######################################################################
+
+-include project.mk
+-include platform.$(e15_target)
+-include src_inc_file.mk
+-include $(e15_tool)/platform/$(e15_target)/cross_compiler.mk
+-include $(e15_tool)/platform/android/arch/$(PRO_ARCH).mk
+
+ifeq ($(USE_SCR_OBJ),yes)
+-include $(e15_tool)/platform/android/src_obj.mk
+endif
+-include $(e15_tool)/public/base.mk
+
+export PROJECT_CC=$(NDK_DIR)toolchains/llvm/prebuilt/linux-x86_64/bin/clang
+export PROJECT_CXX=$(NDK_DIR)toolchains/llvm/prebuilt/linux-x86_64/bin/clang++
+export PROJECT_LINKER=$(NDK_DIR)toolchains/llvm/prebuilt/linux-x86_64/bin/clang++
+
+ifeq ($(PROJECT_TYPE),dll)
+PROJECT_TYPE=so
+endif
+
+ifeq ($(PROJECT_TYPE),so)
+CXX_DLL_FLAG= -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -fno-rtti	-Wunknown-warning-option
+CC_DLL_FLAG= -fPIC -fvisibility=hidden -Wunknown-warning-option
+endif
+
+ifeq ($(PROJECT_TYPE),lib)
+CXX_DLL_FLAG= -fPIC -D_LIB
+CC_DLL_FLAG= -fPIC -D_LIB
+endif
+
+ifeq ($(PROJECT_TYPE),exe)
+CXX_DLL_FLAG= -fPIE  -fno-rtti 
+CC_DLL_FLAG= -fPIE 
+endif
+
+
+export PRO_CXX_FLAGS = $(ARCH_FLAGS) \
+					   $(PRO_INCLUDE) \
+					   $(CXX_DLL_FLAG) \
+					   $(SYSROOT_DIR) \
+					   -Wall \
+					   	-Wno-reorder \
+						-Wno-conversion-null \
+					   $(PROJECT_DEF) $(PLATFORM_DEF) \
+					   $(SYSROOT_INC) $(NDK_CXX_FLAG) \
+					   $(VER_FLAG) \
+					   -I$(NDK_DIR)/sources/cxx-stl/system/include
+
+export PRO_CC_FLAGS = $(ARCH_FLAGS) $(PRO_INCLUDE) $(CC_DLL_FLAG) $(SYSROOT_DIR) -Wall $(PROJECT_DEF) $(PLATFORM_DEF)  $(SYSROOT_INC) $(NDK_CC_FLAG) $(VER_FLAG)\
+
+#链接用的参数
+export EXE_LINK_FLAGS = $(ARCH_FLAGS) \
+		$(SYSROOT_DIR) $(NDK_EXE_LINK_FLAG) \
+		$(ARCH_LINK_FLAGS) \
+		-pie \
+		-Wl,-rpath,./ \
+		-Wl,--unresolved-symbols=ignore-in-shared-libs
+
+
+#		-Wl,-dynamic-linker,/system/bin/linker \
+#		-Wl,--gc-sections -Wl,-z,nocopyreloc -Wl,--no-undefined -Wl,--no-undefined
+#-shared
+#		-pie -shared 
+
+export DLL_LINK_FLAGS = $(ARCH_FLAGS) \
+	$(SYSROOT_DIR) $(NDK_DLL_LINK_FLAG) \
+	$(ARCH_LINK_FLAGS) \
+	-rdynamic -shared -Wl,--unresolved-symbols=ignore-in-shared-libs
+
+ifeq ($(PROJECT_TYPE),exe) 
+OBJ_DIR_SUB_DEBUG=
+OBJ_DIR_SUB_RELEASE=
+else
+OBJ_DIR_SUB_DEBUG=debug
+OBJ_DIR_SUB_RELEASE=release
+endif
+
+default: debug
+
+all: debug release
+
+.PHONY :debug
+debug: 
+	@echo $(PRO_DBUILD_TIME)
+	@-mkdir -p $(PRO_OUT_PATH)/debug
+	@-mkdir -p $(PRO_PATH)/$(OBJ_DIR_SUB_DEBUG)
+	@-make -j $(thread) -f $(e15_tool)/platform/android/makefile.debug
+
+.PHONY: release 
+release: 
+	@-mkdir -p $(PRO_OUT_PATH)/release
+	@-mkdir -p $(PRO_PATH)/$(OBJ_DIR_SUB_RELEASE)
+	@-make -j $(thread) -f $(e15_tool)/platform/android/makefile.release
+
+.PHONY :clean
+clean: clean-d clean-r
+
+.PHONY :clean-d
+clean-d:
+	@-make -f $(e15_tool)/platform/android/makefile.debug clean
+	@-rm -rf $(PRO_OUT_PATH)/debug
+
+.PHONY :clean-r
+clean-r:
+	@-make -f $(e15_tool)/platform/android/makefile.release clean
+	@-rm -rf $(PRO_OUT_PATH)/release
+	
+rebuild: clean all
+

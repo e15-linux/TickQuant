@@ -1,0 +1,30 @@
+export PLATFROM_LINK_DIR=
+export PLATFROM_LINK_DIR_DEBUG=
+export PLATFROM_LINK_DIR_RELEASE=
+
+#工程需要链接的其他动态库
+export PLATFORM_IMPORT_DLL=
+export PLATFORM_DEF= -D_LINUX
+
+# debug 工程需要链接的其他静态库文件列表
+export PLATFROM_IMPORT_LIB_DEBUG=
+export PLATFROM_IMPORT_LIB_RELEASE=
+
+export GTK_INC_DIR = /usr/include/gtk-3.0 \
+		/usr/include/at-spi2-atk/2.0 \
+		/usr/include/gtk-3.0 \
+		/usr/include/gio-unix-2.0/ \
+		/usr/include/cairo \
+		/usr/include/pango-1.0 \
+		/usr/include/harfbuzz \
+		/usr/include/pango-1.0 \
+		/usr/include/atk-1.0 \
+		/usr/include/cairo \
+		/usr/include/pixman-1 \
+		/usr/include/freetype2 \
+		/usr/include/libdrm \
+		/usr/include/libpng16 \
+		/usr/include/gdk-pixbuf-2.0 \
+		/usr/include/libpng16 \
+		/usr/include/glib-2.0 \
+		/usr/lib64/glib-2.0/include

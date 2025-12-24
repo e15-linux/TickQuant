@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+	<title>图表服务器</title>
+	<!-- <meta http-equiv="x-ua-compatible" content="IE=edge;text/html; charset=utf-8" >
+	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" > -->
+	<!-- <html xmlns="http://www.w3.org/1999/xhtml"> -->
+
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/jquery/jquery.js"></script>
+	<link href="/$efg$/js/jquery/plugins/easyui/themes/bootstrap/easyui.css" rel="stylesheet" type="text/css" />
+	<link href="/$efg$/js/jquery/plugins/easyui/themes/icon.css" rel="stylesheet" type="text/css" />
+
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/jquery/plugins/easyui/jquery.easyui.min.js"></script>
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/jquery/plugins/easyui/datagrid-filter.js"></script>
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/jquery/plugins/easyui/columns-ext.js"></script>
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/jquery/plugins/easyui/datagrid-export.js"></script>
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/jquery/plugins/easyui/datagrid-cellediting.js"></script>
+
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/e15/grid_view.js"></script>
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/e15/stock_data.js"></script>
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/e15/value.js"></script>
+	<script type="text/javascript" charset="utf8" src="/$efg$/js/e15/ws.js"></script>
+	<script type="text/javascript" charset="utf8" src="js?main.js"></script>
+
+</head>
+
+<body >
+
+<div  style="height: 100%;width:100%;">
+<table  style="height: 100%;width:100%;" >
+<tr style="background-color:wheat;width:100%" >
+	<td style="width:10%">
+		<div >
+			<b id="title" >图表服务管理</b>&nbsp;&nbsp;&nbsp;
+		</div>
+	</td>
+	<td style="width:10%">
+		websocket:<em id="ws_status">unknow</em>
+	</td>
+	<td style="overflow:auto">
+		<div id="user">
+			<div id="user_dia" >
+				&nbsp;&nbsp;&nbsp;&nbsp;<input type="button" value="生成配置文件" onclick="dia_json('#dia_json')">
+				&nbsp;&nbsp;&nbsp;&nbsp;<input type="button" value="设置图表类型" onclick="dia_set('#dia_json')">
+			</div>
+		</div>
+	</td>
+</tr>
+<tr style="flex: 1;">
+	<td colspan="4"  style="height: 100%;">
+		<!--:e15_dyna:f:dia_conf:-->
+	</td>
+</tr>
+</table>
+</div>
+
+</body>
+</html>

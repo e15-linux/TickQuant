@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html style="width:100%;height: 100%;margin-top:0;margin-bottom:0;">
+	<!--:e15_dyna:f:header:-->
+<body style="width:100%;height: 100%;margin-top:0;margin-bottom:0;">
+<!--:e15_dyna:f:dialog_menu:-->
+<div class="easyui-layout" style="width:100%;height:100%;margin:0;padding: 0;" >
+    <div data-options="region:'west',split:true" style="width:545px;height: 100%;">
+		<!--:e15_dyna:f:main_west:-->
+    </div>
+    <div data-options="region:'center'" style="width:100%;height: 100%;" class="easyui-layout">
+		<div data-options="region:'north',split:false" style="width:100%;height: 36px" class="easyui-layout">
+			<div data-options="region:'east',split:false" style="width:100px;text-align: right;">
+				<a href="javascript:void(0);" class="easyui-splitbutton" data-options="menu:'#user-mm1',iconCls:'icon-edit'">
+					<!--:e15_dyna:v:user_name:-->
+				</a>
+			</div>
+			<div data-options="region:'center',fit:true" style="width:100%;height: 100%;" id="content_info">
+				<table>
+					<tr>
+						<td id="header_config">
+							<table>
+								<tr>
+									<td>策略：</td>
+									<td id="active_strategy" style="color: red;"></td>
+									<td>账户：</td>
+									<td id="active_user" style="color: red;"></td>
+								</tr>
+							</table>
+						</td>
+						<td id="header_dia">
+							<table>
+								<tr>
+									<td>合约：</td>
+									<td id="active_instrument" style="color: red;"></td>
+									<td>级别：</td>
+									<td style="color: red;" >
+										<select id="dia_level" class="easyui-combobox" style="width:80px" data-options="valueField: 'value',textField: 'label'"></select>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<div data-options="region:'center',showHeader:false,border:false,fit:true" style="width:100%;height: 100%;" class="easyui-tabs" id="tabs_content">
+			<div style="width:100%; height:100%;"  id="dia_kline" ></div>
+			<!--:e15_dyna:f:strategy_conf:-->
+			<div style="width:100%;height:100%;margin:0;padding: 0;">
+			<!--:e15_dyna:f:trader_info:-->
+			</div>
+			<div style="width:100%; height:100%; background-color:gray;"  >
+			</div>
+		</div>
+    </div>
+</div>
+</body>
+</html>
+

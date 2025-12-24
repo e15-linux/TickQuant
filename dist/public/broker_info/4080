@@ -1,0 +1,51 @@
+[broker]
+	id = 4080
+	name = 渤海期货
+	api=ctp
+
+        <default>
+                <trade>
+                        addr = "tcp://116.228.31.199:43205"
+                </trade>
+                <quote>
+                        addr = "tcp://116.228.31.199:43213"
+                </quote>
+        </default>
+        <auth_work>
+                <trade>
+                        addr = "tcp://116.228.31.199:43205"
+                </trade>
+                <quote>
+                        addr = "tcp://116.228.31.199:43213"
+                </quote>
+        </auth_work>
+        <auth_work_cx>
+                <trade>
+                        addr = "tcp://116.228.31.196:43205"
+                </trade>
+                <quote>
+                        addr = "tcp://116.228.31.196:43213"
+                </quote>
+        </auth_work_cx>
+
+        <auth_test>
+                <trade>
+                        addr = "tcp://180.169.116.120:43205"
+                </trade>
+                <quote>
+                        addr = "tcp://180.169.116.120:43213"
+                </quote>
+        </auth_test>
+
+[auth]
+	<CFFT>
+		Account = "p58dpKdJQZ+Os769m1C="
+		pwd = "grQvbHopb0L+6BAlQYSR8a=="
+
+	</CFFT>
+	<RFFT>
+		Account = "p58dpKdJQYLbJSWHAVC="
+		pwd = "yctVuK83ryqKBM1ugLsb5a=="
+
+	</RFFT>
+

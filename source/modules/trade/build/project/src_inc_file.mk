@@ -1,0 +1,32 @@
+#源文件所在路径 （目录列表）
+PROJECT_SOURCE= \
+		../../src/imp \
+		../../src/handler \
+		../../src/users \
+		../../src/engine/ \
+		../../src/broker/ \
+		../../src/order \
+		../../src/task \
+		../../src/trade \
+		../../src/trade_mgr \
+		../../src/position \
+		../../src/arbitrage \
+		../../../../public/trade_safe/ \
+
+#头文件路径(-I目录)
+PROJECT_INCLUDE= \
+		../../../../../third_part/E15_base/include/ \
+		../../../../sdk/include \
+		../../src/broker/ \
+		../../src/engine/ \
+		../../src/handler \
+		../../src/imp \
+		../../src/order \
+		../../src/task \
+		../../src/trade \
+		../../src/trade_mgr \
+		../../src/users \
+		../../src/position \
+		../../src/arbitrage \
+		../../../../public/trade_safe/ \
+		../../../../lib/broker_driver/ctrl_inc/ \

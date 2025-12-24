@@ -1,0 +1,114 @@
+DEPS_NODIR := $(notdir $(PRO_DEPS))
+OBJS_NODIR := $(notdir $(PRO_OBJS))
+
+P_DEBUG_DEPS := $(addprefix $(PRO_OUT_PATH)/debug/,$(DEPS_NODIR)) 
+P_DEBUG_OBJS := $(addprefix $(PRO_OUT_PATH)/debug/,$(OBJS_NODIR) )
+
+DEBUG_X = $(PRO_OUT_PATH)/debug/makefile.d
+
+DLL_EXPORT_LIB=
+
+ifeq ($(PROJECT_TYPE),exe) 
+TYPE_DIR=
+SUFFIX_STR=.debug
+else
+SUFFIX_STR=
+TYPE_DIR=debug
+endif
+
+PRO_OBJ=$(PRO_PATH)/$(TYPE_DIR)/$(PROJECT_BASENAME)$(SUFFIX_STR).$(PROJECT_TYPE)
+
+ifeq ($(strip $(OUTPUT_DLL_LIB)),yes)
+libdir_mk=mkdir -p $(PRO_PATH)/lib/debug
+endif
+
+ifeq ($(strip $(PROJECT_ALIAS_NAME)),)
+ifeq ($(strip $(OUTPUT_DLL_LIB)),yes)
+DLL_EXPORT_LIB=-Wl,--out-implib,$(PRO_PATH)/lib/debug/$(PROJECT_BASENAME).lib
+endif
+
+else
+
+PRO_OBJ=$(PRO_PATH)/$(TYPE_DIR)/$(PROJECT_ALIAS_NAME)
+ifeq ($(strip $(OUTPUT_DLL_LIB)),yes)
+DLL_EXPORT_LIB=-Wl,--out-implib,$(PRO_PATH)/lib/$(TYPE_DIR)/$(basename $(PROJECT_ALIAS_NAME)).lib 
+endif
+
+endif
+
+
+PRO_SONAME=$(PROJECT_BASENAME).$(PROJECT_TYPE)
+PRO_MAPFILE=$(PRO_PATH)/lib/debug/$(PROJECT_BASENAME).map
+
+REAL_LINK_FLAG=
+REAL_LINK_CC= @echo 
+REAL_LINK_TYPE= error
+REAL_LINK_LIB= "unknown PROJECT_TYPE" $(PROJECT_TYPE)
+REAL_LINK_DLL=
+REAL_RANLIB=
+REAL_LIB_NAME=
+REAL_SYMBOL_SONAME=
+DEV_SYMBOL_SO=
+REAL_SYMBOL_SO=
+
+ifeq ($(PROJECT_TYPE),exe) 
+	REAL_LINK_CC= $(PROJECT_LINKER)
+	REAL_LINK_FLAG= $(EXE_LINK_FLAGS) #-Wl,-Map,$(PROJECT_MAPFILE)
+	REAL_LINK_TYPE= -g -o
+	REAL_LINK_LIB= $(PROJECT_IMPORT_LIB) $(PROJECT_IMPORT_LIB_DEBUG) $(PLATFROM_IMPORT_LIB) $(PLATFROM_IMPORT_LIB_DEBUG)
+	REAL_LINK_DLL= $(PROJECT_IMPORT_DLL) $(PLATFORM_IMPORT_DLL)
+else
+ifeq ($(PROJECT_TYPE),dll)
+	REAL_LINK_CC= $(PROJECT_LINKER)
+	REAL_LINK_FLAG= $(DLL_LINK_FLAGS) $(DLL_EXPORT_LIB)
+	REAL_LINK_TYPE= -g -o
+	REAL_LINK_LIB= $(PROJECT_IMPORT_LIB) $(PROJECT_IMPORT_LIB_DEBUG) $(PLATFROM_IMPORT_LIB) $(PLATFROM_IMPORT_LIB_DEBUG)
+	REAL_LINK_DLL= $(PROJECT_IMPORT_DLL) $(PLATFORM_IMPORT_DLL)
+	REAL_SYMBOL_SONAME= ln -sf $(PROJECT_BASENAME).$(PROJECT_TYPE).$(PROJECT_VERSION) $(PRO_PATH)/debug/$(PRO_SONAME)
+	REAL_SYMBOL_SO= ln -sf $(PRO_SONAME) $(PRO_PATH)/debug/$(PROJECT_BASENAME).$(PROJECT_TYPE)
+	#lib /machine:i386 /def:testdll.def
+else
+ifeq ($(PROJECT_TYPE),lib)
+	REAL_LINK_TYPE=
+	REAL_LINK_CC= $(PROJECT_AR)
+	REAL_RANLIB= ranlib
+	REAL_LIB_NAME= $(PROJECT_OBJ)
+	REAL_LINK_LIB=
+endif
+endif
+endif
+
+
+all : $(PRO_OBJ)
+
+$(PRO_OBJ) : $(DEBUG_X) $(P_DEBUG_DEPS) $(P_DEBUG_OBJS) $(QT_objs)
+	$(libdir_mk)
+	$(REAL_LINK_CC) $(REAL_LINK_FLAG) $(LINK_DIR_ALL_DEBUG)  $(REAL_LINK_TYPE) $@ $(P_DEBUG_OBJS) $(REAL_LINK_LIB) $(REAL_LINK_DLL) $(QT_objs)
+	$(REAL_RANLIB) $(REAL_LIB_NAME)
+
+$(DEBUG_X) : $(PRO_SRC_FILES)
+	@echo "MAKE $@ ... please wait!"
+	@echo "" > $@
+	@for fname in $(PRO_SRC_FILES); do sh $(e15_tool)/sh/depend.sh "$(PROJECT_CC)" "$(PROJECT_CXX)" "$(PRO_CC_FLAGS)" "$(PRO_CXX_FLAGS)" "-DDEBUG $(PROJECT_DEF_DEBUG) $(PLATFORM_DEF)" "$$fname" "$(PRO_OUT_PATH)/debug" debug; done
+	@echo "MAKE $@ ok."
+
+depend: $(DEBUG_X) $(P_DEBUG_DEPS)
+	@echo "Dependencies are now up-to-date"
+
+-include $(DEBUG_X) $(P_DEBUG_DEPS)
+
+ifneq ($(strip $(PROJECT_ALIAS_NAME)),)
+del_alias=$(PRO_PATH)/debug/$(PROJECT_ALIAS_NAME)
+else
+del_alias=$(PRO_OBJ)
+endif
+
+.PHONY: clean
+clean: 
+	@-rm -f $(PRO_OBJ)
+	@-rm -f $(PRO_MAPFILE)
+	@-rm -f $(PRO_PATH)/debug/$(PRO_SONAME)
+	@-rm -f $(PRO_PATH)/debug/$(PROJECT_BASENAME).$(PROJECT_TYPE)
+	@-rm -f $(del_alias)
+	@-rm -rf $(PRO_OUT_PATH)/debug/*
+

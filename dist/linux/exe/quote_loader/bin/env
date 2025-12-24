@@ -1,0 +1,17 @@
+bin=depth_push
+export runtime=../runtime/
+
+export E15_SERVICE_INI=../../../../public/ini/strategy.ini:$bin
+
+export LD_LIBRARY_PATH=$runtime/E15_base/$exe_type:$runtime/E15_stock/$exe_type:$runtime/pub/ssl:$runtime/pub/lua/
+export LUA_PATH="../ffi/lua/?.lua;;"
+export LUA_CPATH="$runtime/E15_base/$exe_type/?.so;;$runtime/E15_stock/$exe_type/?.so;;"
+
+export E15_Stock_Modules_Path=../modules
+export E15_Stock_Broker_Info=../../../../public/broker_info
+
+export E15_Script_FFI_Path=../ffi
+export E15_App_LogDir=/tmp/log/$bin/
+export E15_App_TempData=/tmp/runtime_data/$bin
+export exe_bin=$bin.$exe_type.exe
+

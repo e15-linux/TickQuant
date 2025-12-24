@@ -1,0 +1,21 @@
+[broker]
+	id = 9080
+	name = 中信建投
+	api=ctp
+	<auth_work>
+		<trade>
+			addr = "tcp://180.166.25.17:42205"
+		</trade>
+		<quote>
+			addr = "tcp://180.166.25.17:42213"
+		</quote>
+	</auth_work>
+
+[auth]
+	<wsl_auth>
+		Account = "dbLoTXJQs21t6D1U7I8L89WbU4a="
+		pwd = "vllpJYMbi1EDHScO8hobOq=="
+
+	</wsl_auth>
+
+

@@ -1,0 +1,252 @@
+<table class="display nowrap" id="result" style="width:1000px">
+	<thead>
+		<tr>
+			<th></th>
+		</tr>
+	</thead>
+</table>
+
+<script type="text/javascript">
+$("#title").text("策略服务管理");
+$("#user").html(
+`
+<div id="user_strategy">
+	<p id="strategy_desc"></p>
+</div>
+`
+);
+$("#user").css({"visibility":"visible"});
+
+function padTo2Digits(num)
+{
+	return num.toString().padStart(2,'0');
+}
+function padTo3Digits(num)
+{
+	return num.toString().padStart(3,'0');
+}
+
+function render_day(data,type,row)
+{
+	var s = Math.floor(data / 10000) + '-' + padTo2Digits(Math.floor(data/100)%100) + '-' + padTo2Digits(Math.floor(data%100));
+	return s;
+}
+
+function render_time(data,type,row)
+{
+        var day = row[1];
+        var d = Math.floor(day / 10000) + '-' + padTo2Digits(Math.floor(day/100)%100) + '-' + padTo2Digits(Math.floor(day%100));
+        var s = padTo2Digits(Math.floor(data / 10000000)) + ':'
+                + padTo2Digits(Math.floor(data / 100000)%100) + ':'
+                + padTo2Digits(Math.floor(data / 1000)%100) + ':'
+                + padTo3Digits(Math.floor(data %1000));
+        return `${d} ${s}`;
+}
+
+function render_day_time(day,time)
+{
+        var d = Math.floor(day / 10000) + '-' + padTo2Digits(Math.floor(day/100)%100) + '-' + padTo2Digits(Math.floor(day%100));
+        var s = padTo2Digits(Math.floor( time / 10000000)) + ':'
+                + padTo2Digits(Math.floor(time / 100000)%100) + ':'
+                + padTo2Digits(Math.floor(time / 1000)%100) + ':'
+                + padTo3Digits(Math.floor(time %1000));
+        return `${d} ${s}`;
+}
+
+function render_price(data,type,row)
+{
+	if( data < 0 )
+		return '-';
+	var s = data/10000;
+	return s;
+}
+
+function render_direct(data,type,row)
+{
+	if( data > 0 )
+		return '多';
+	else
+		return '空';
+}
+
+function strategy_close(ins,id,uuid)
+{
+	console.log(ins,id,uuid);
+}
+
+function strategy_reopen(ins,id,uuid)
+{
+	console.log(ins,id,uuid);
+}
+
+function render_menu(data,type,row)
+{
+	return `<a href="javascript:;" onclick="strategy_close('${data[0]}','${data[8]}','${data[9]}')">平仓</a>
+			&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+			<a href="javascript:;" onclick="strategy_reopen('${data[0]}','${data[8]}','${data[9]}')">补开</a>
+			`;
+}
+
+function base64Decode(input){
+                rv = window.atob(input);
+                rv = escape(rv);
+                rv = decodeURIComponent(rv);
+                return rv;
+        }
+
+//开多仓|  j2401[1002/1/000/0]@[20230719:223616976] 开仓价=    2186.0
+var strategy_columns = 
+[
+	{title:'合约',data:0},
+	{title:'多空',data:1},
+	{title:'策略',data:2},
+	{title:'级别',data:3},
+	{title:'序号',data:4},
+	{title:'时间',data:5},
+	{title:'价格',data:6},
+	{title:'盈亏',data:7},
+	{title:'操作',data:null},
+];
+
+var strategy_pos = [];
+
+//策略仓位信息
+strategy_pos_t = $('#result').DataTable(
+	{
+		columns : strategy_columns,
+		data : strategy_pos,
+		"createdRow": function( row, data, dataIndex ) {
+            // 检查特定列的值，这里以第二列为例
+            if( data[1] >0 ) {
+                // 如果值匹配，设置该行的字体颜色
+                $('td', row).css('color', 'red');
+            }
+			else
+			{
+				$('td', row).css('color', 'green');
+			}
+        },
+		columnDefs:[
+			{
+				render: render_direct,
+				targets: [1]
+			},			
+			{
+				render: render_price,
+				targets: [6]
+			},
+			{
+				render: render_menu,
+				targets: [-1]
+			}
+		],
+		scrollY: 'calc(100vh - 300px)',
+		pageLength : 20
+	}
+);
+
+function find_pos(ins,info)
+{
+	var del_index = -1;
+	strategy_pos_t.rows().data().filter(function(value,index)
+	{
+		do
+		{
+			if( value[1] != info.uuid.trade.direct)
+				break;
+			if( value[2] != info.uuid.user.strategy )
+				break;
+			if( value[3] != info.uuid.trade.level )
+				break;
+			if( value[4] != info.uuid.trade.seq)
+				break;
+			if( value[0] != ins )
+				break;
+
+			del_index = index;
+			return index;
+		}while(0);
+	});
+	return del_index;
+}
+
+function pos_equal(ins,info,data)
+{
+	if( data[1] != info.uuid.trade.direct)
+		return false;
+	if( data[2] != info.uuid.user.strategy )
+		return false;
+	if( data[3] != info.uuid.trade.level )
+		return false;
+	if( data[4] != info.uuid.trade.seq)
+		return false;
+	if( data[0] != ins )
+		return false;
+	return true;
+}
+
+function remove_pos(ins,info)
+{
+	strategy_pos_t.rows().every(function (rowIdx, tableLoop, rowLoop) {
+		var data = this.data();
+		if (pos_equal(ins,info,data))
+		{
+			strategy_pos_t.row(rowIdx).remove().draw();
+		}
+	});
+}
+
+function on_quote_server_data(json,cmd)
+{
+//	console.log(cmd,json);
+	switch( cmd.cmd )
+	{
+	case 1015:
+		var id= json.id;
+		console.log(json);
+		var name = json.name.toString();
+		var desc = base64Decode(json.desc.toString());
+		var level = json.level.toString();
+		$('#strategy_desc').html(`<p>策略编号：${id}，策略名称：'${name}', 策略描述：'${desc}',级别：${level}</p>`);
+		break;
+	case 1019:
+	case 1020:
+	case 1031:
+		var ins = json.ins.toString();
+		var info = e15_import_trade_trask(json.pos);
+//		console.log(ins,info);
+		if(  cmd.cmd == 1019 )
+		{
+			var dt = render_day_time(info.uuid.id.date,info.uuid.id.time);
+			var uuid_fmt = [info.uuid.user.src,info.uuid.user.strategy,info.uuid.id.date,info.uuid.id.time,info.uuid.trade.level,info.uuid.trade.seq,info.uuid.trade.direct,info.uuid.trade.overweight,info.uuid.trade.subpolicy];
+			var pos = [ins,info.Direct,info.uuid.user.strategy,info.uuid.trade.level,info.uuid.trade.seq,dt,info.strategy_price,"",info.id,uuid_fmt];
+			//strategy_pos.push(pos);
+			strategy_pos_t.rows.add([pos]).draw();
+		}
+		else
+		{
+			remove_pos(ins,info);
+		}
+		break;
+	case 1013:
+		strategy_pos = [];
+		strategy_pos_t.clear().draw();
+		$.each(json,function(i,info)
+		{
+			var dt = render_day_time(info.uuid[2],info.uuid[3]);
+			//E15_Debug::Printf(0, "%u,%u,%u,%u,%u,%u,%d,%u", uuid->src,uuid->strategy,uuid->date,uuid->time,uuid->level,uuid->seq,uuid->Direct,uuid->overweight );
+			var pos = [info.ins,info.dir,info.uuid[1],info.uuid[4],info.uuid[5],dt,info.p,"",info.resid,info.uuid];
+			strategy_pos.push(pos);
+		});
+//		console.log(strategy_pos);
+		strategy_pos_t.rows.add(strategy_pos).draw();
+		break;
+	default:
+		console.log(cmd,json);
+		break;
+	}
+}
+
+ws_callback = on_quote_server_data;
+ws_load();
+</script>

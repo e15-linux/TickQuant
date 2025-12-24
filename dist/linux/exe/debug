@@ -1,0 +1,41 @@
+#!/bin/bash
+
+if [ $# -ne 1 ]; then
+    echo "错误：请制定要调试的程序所在路径！" >&2
+    echo "用法：$0 <path to debug>" >&2
+    exit 1
+fi
+
+
+
+OLD_DIR="$( pwd )"
+echo $OLD_DIR
+DIR="$(cd "$(dirname "$0")" && pwd)"
+
+cd $DIR
+
+if [ ! -d "$1" ]; then
+    echo "目录 $1 不存在！"
+    exit 1
+fi
+
+target=$1
+
+if [ -d "$1/bin" ]; then
+    if [ -f "$1/bin/env" ]; then
+        target="$1/bin"
+    fi
+fi
+
+if [ ! -f "$target/env" ]; then
+    echo "环境变量文件(env) 不存在"
+    exit 3
+fi
+cd $target
+
+export exe_type=debug
+. ./env
+
+gdb ./$exe_bin
+
+cd $OLD_DIR

@@ -1,0 +1,20 @@
+export PLATFORM_LINK_DIR=
+export PLATFORM_LINK_DIR_DEBUG= 
+export PLATFORM_LINK_DIR_RELEASE= 
+
+BIT_CODE=
+
+ifeq ($(bit_code),embed)
+BIT_CODE=-fembed-bitcode
+else
+bit_code=none
+endif
+
+#工程需要链接的其他动态库
+export PLATFORM_IMPORT_DLL=
+export PLATFORM_DEF= -DIOS -D_MAC -D_LINUX -fno-strict-aliasing $(BIT_CODE)
+
+# debug 工程需要链接的其他静态库文件列表
+export PLATFROM_IMPORT_LIB_DEBUG=
+export PLATFROM_IMPORT_LIB_RELEASE=
+

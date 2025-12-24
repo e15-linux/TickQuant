@@ -1,0 +1,37 @@
+[broker]
+	id = 2358
+	name = 广发期货
+	api=ctp
+	<default>
+		<trade>
+			addr = "tcp://116.228.246.81:51205"
+		</trade>
+		<quote>
+			addr = "tcp://116.228.246.81:51213"
+		</quote>
+	</default>
+	<auth_work>
+		<trade>
+			addr = "tcp://116.228.246.81:51205"
+		</trade>
+		<quote>
+			addr = "tcp://116.228.246.81:51213"
+		</quote>
+	</auth_work>
+
+	< auth_test>
+		<trade>
+			addr = "tcp://112.94.162.109:42405"
+		</trade>
+		<quote>
+			addr = "tcp://112.94.162.110:42413"
+		</quote>
+	</auth_test>
+
+
+[auth]
+        <CFFT>
+		Account = "p58dpKdJQZ+Os769m1C="
+		pwd = "d7rclZHjQt/cNkmJx+s7J6=="
+        </CFFT>
+

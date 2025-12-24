@@ -1,0 +1,113 @@
+DEPS_NODIR := $(notdir $(PRO_DEPS))
+OBJS_NODIR := $(notdir $(PRO_OBJS))
+
+P_RELEASE_DEPS := $(addprefix $(PRO_OUT_PATH)/release/,$(DEPS_NODIR)) 
+P_RELEASE_OBJS := $(addprefix $(PRO_OUT_PATH)/release/,$(OBJS_NODIR) )
+
+RELEASE_X = $(PRO_OUT_PATH)/release/makefile.d
+
+DLL_EXPORT_LIB=
+
+ifeq ($(PROJECT_TYPE),exe) 
+TYPE_DIR=
+SUFFIX_STR=.release
+else
+SUFFIX_STR=
+TYPE_DIR=release
+endif
+
+PRO_OBJ=$(PRO_PATH)/$(TYPE_DIR)/$(PROJECT_BASENAME)$(SUFFIX_STR).$(PROJECT_TYPE)
+
+ifeq ($(strip $(OUTPUT_DLL_LIB)),yes)
+libdir_mk=mkdir -p $(PRO_PATH)/lib/release/
+endif
+
+ifeq ($(strip $(PROJECT_ALIAS_NAME)),)
+
+ifeq ($(strip $(OUTPUT_DLL_LIB)),yes)
+DLL_EXPORT_LIB=-Wl,--out-implib,$(PRO_PATH)/lib/release/$(PROJECT_BASENAME).lib 
+endif
+
+else
+
+PRO_OBJ=$(PRO_PATH)/$(TYPE_DIR)/$(PROJECT_ALIAS_NAME)
+ifeq ($(strip $(OUTPUT_DLL_LIB)),yes)
+DLL_EXPORT_LIB=-Wl,--out-implib,$(PRO_PATH)/lib/release/$(basename $(PROJECT_ALIAS_NAME)).lib 
+endif
+
+endif
+
+
+PRO_SONAME=$(PROJECT_BASENAME).$(PROJECT_TYPE)
+PRO_MAPFILE=$(PRO_PATH)/lib/release/$(PROJECT_BASENAME).map
+
+REAL_LINK_FLAG=
+REAL_LINK_CC= @echo 
+REAL_LINK_TYPE=
+REAL_LINK_LIB= 
+REAL_LINK_DLL=
+REAL_RANLIB=
+REAL_LIB_NAME=
+REAL_SYMBOL_SO=
+REAL_SYMBOL_SONAME=
+
+ifeq ($(PROJECT_TYPE),exe) 
+	REAL_LINK_CC= $(PROJECT_LINKER)
+	REAL_LINK_FLAG= $(EXE_LINK_FLAGS) #-Wl,-Map,$(PROJECT_MAPFILE)
+	REAL_LINK_TYPE= -O3 -o
+	REAL_LINK_LIB= $(PROJECT_IMPORT_LIB) $(PROJECT_IMPORT_LIB_RELEASE) $(PLATFROM_IMPORT_LIB) $(PLATFROM_IMPORT_LIB_RELEASE)
+	REAL_LINK_DLL= $(PROJECT_IMPORT_DLL) $(PLATFORM_IMPORT_DLL)
+else
+ifeq ($(PROJECT_TYPE),dll)
+	REAL_LINK_CC= $(PROJECT_LINKER)
+	REAL_LINK_FLAG= $(DLL_LINK_FLAGS) $(DLL_EXPORT_LIB)
+	REAL_LINK_TYPE= -O3 -o
+	REAL_LINK_LIB= $(PROJECT_IMPORT_LIB) $(PROJECT_IMPORT_LIB_RELEASE) $(PLATFROM_IMPORT_LIB) $(PLATFROM_IMPORT_LIB_RELEASE)
+	REAL_LINK_DLL= $(PROJECT_IMPORT_DLL) $(PLATFORM_IMPORT_DLL)
+	REAL_RANLIB= $(BUILD_TOOLS_DIR)$(BUILD_PREFIX)strip
+	REAL_LIB_NAME= $(PRO_OBJ)
+	REAL_SYMBOL_SONAME= ln -sf $(PROJECT_BASENAME).$(PROJECT_TYPE).$(PROJECT_VERSION) $(PRO_PATH)/release/$(PRO_SONAME)
+	REAL_SYMBOL_SO= ln -sf $(PRO_SONAME) $(PRO_PATH)/release/$(PROJECT_BASENAME).$(PROJECT_TYPE)
+else
+ifeq ($(PROJECT_TYPE),lib)
+	REAL_LINK_CC= $(PROJECT_AR)
+	REAL_RANLIB= ranlib
+	REAL_LIB_NAME= $(PROJECT_OBJ)
+endif
+endif
+endif
+
+
+all : $(PRO_OBJ)
+
+$(PRO_OBJ) : $(RELEASE_X) $(P_RELEASE_DEPS) $(P_RELEASE_OBJS)  $(QT_objs)
+	$(libdir_mk)
+	$(REAL_LINK_CC) $(REAL_LINK_FLAG) $(LINK_DIR_ALL_RELEASE) $(REAL_LINK_TYPE) $@ $(P_RELEASE_OBJS) $(REAL_LINK_LIB) $(REAL_LINK_DLL) $(QT_objs)
+	$(REAL_RANLIB) $(REAL_LIB_NAME)
+
+$(RELEASE_X) : $(PRO_SRC_FILES) 
+	@echo "MAKE $@ ... please wait!"
+	@echo "" > $@
+	@for fname in $(PRO_SRC_FILES); do sh $(e15_tool)/sh/depend.sh "$(PROJECT_CC)" "$(PROJECT_CXX)" "$(PRO_CC_FLAGS)" "$(PRO_CXX_FLAGS)" "$(PROJECT_DEF_RELEASE) $(PLATFORM_DEF)" "$$fname" "$(PRO_OUT_PATH)/release" release; done
+	@echo "MAKE $@ ok."
+
+depend: $(RELEASE_X) $(P_RELEASE_DEPS)
+	@echo "Dependencies are now up-to-date"
+
+-include $(RELEASE_X) $(P_RELEASE_DEPS)
+
+ifneq ($(strip $(PROJECT_ALIAS_NAME)),)
+del_alias=$(PRO_PATH)/release/$(PROJECT_ALIAS_NAME)
+else
+del_alias=$(PRO_OBJ)
+endif
+
+.PHONY: clean
+clean: 
+	@-rm -f $(PRO_OBJ)
+	@-rm -f $(PRO_MAPFILE)
+	@-rm -f $(PRO_PATH)/release/$(PRO_SONAME)
+	@-rm -f $(PRO_PATH)/release/$(PROJECT_BASENAME).$(PROJECT_TYPE)
+	@-rm -f $(del_alias)
+	@-rm -rf $(PRO_OUT_PATH)/release/*
+

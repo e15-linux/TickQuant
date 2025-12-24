@@ -1,0 +1,37 @@
+[broker]
+	id = 9999
+	name = simnow行情
+	api=ctp/simnow_24h
+
+	user= test
+	pwd= 123456
+
+	<default>
+/*
+		<trade>
+			addr = "tcp://180.168.146.187:10130"
+		</trade>
+		<quote>
+			addr = "tcp://180.168.146.187:10131"
+		</quote>
+*/
+		<addr>
+			trade="tcp://180.168.146.187:10130"
+			quote="tcp://180.168.146.187:10131"
+		</addr>
+/*
+		<addr>
+			trade="tcp://180.168.146.187:10100"
+			quote="tcp://180.168.146.187:10110"
+		</addr>
+		<addr>
+			trade="tcp://180.168.146.187:10101"
+			quote="tcp://180.168.146.187:10111"
+		</addr>
+		<addr>
+			trade="tcp://218.202.237.33:10102"
+			quote="tcp://218.202.237.33:10112"
+		</addr>
+*/
+	</default>
+

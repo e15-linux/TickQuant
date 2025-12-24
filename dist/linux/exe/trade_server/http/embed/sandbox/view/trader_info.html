@@ -1,0 +1,56 @@
+
+<div style="width:100%;height:100%;margin:0;padding: 0;" class="easyui-tabs" data-options="fit:true">
+    <div title="策略头寸配置" class="easyui-layout" style="width:100%;height:100%;">
+        <div  data-options="region:'north',split:true,collapsible:false" style="width:100%;height:220px;">
+            <div id="user_strategy_ctrl_tb" style="width:100%;height:34px">
+                <table style="table-layout: fixed; width: 100%;">
+                    <tr>
+                        <td style="width:150px;"><b>策略总控</b></td>
+                        <td style="width:150px;">
+                            <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-save',plain:true" onclick="strategy_ctrl('#user_strategy_ctrl',true)" >提交</a>
+                            <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-undo',plain:true" onclick="grid_reject('#user_strategy_ctrl')">撤销</a>		
+                        </td>
+                        <td>&nbsp;</td>
+                    </tr>
+                </table>
+            </div>
+            <table id="user_strategy_ctrl" style="table-layout: fixed;width:100%;height:100%" rownumbers="true" ></table>
+        </div>
+        <div data-options="region:'center',split:true" >
+            <div id="user_ctrl_p_tb" style="width:100%;height:34px;padding: 0;margin:0;">
+                <table style="table-layout: fixed; width: 100%;">
+                    <tr>
+                        <td style="width:150px;"><b>品种/合约级别头寸配置</b></td>
+                        <td style="width:300px;">
+                            <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-add',plain:true" onclick="show_instrument_select()" >添加</a>
+                            <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-remove',plain:true" onclick="grid_removeit('#user_ctrl_p')" >删除</a>
+                            <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-save',plain:true" onclick="strategy_ctrl_p('#user_ctrl_p',true)" >提交</a>
+                            <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-undo',plain:true" onclick="grid_reject('#user_ctrl_p')">撤销</a>		
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <table id="user_ctrl_p" style="table-layout: fixed;width:100%" ></table>
+        </div>
+    </div>
+    <div title="策略初始化合约参数" class="easyui-layout" style="width:100%;height:100%;margin:0;padding: 0;" data-options="fit:true">
+
+    </div>
+    <div title="账户仓位信息" class="easyui-layout" style="width:100%;height:100%;margin:0;padding: 0;" data-options="fit:true">
+        <div id="user_pos_tb" style="width:100%;height:30px">
+            <table style="table-layout: fixed; width: 100%;">
+                <tr>
+                    <td style="width:200px;"><b>账户持仓</b></td>
+                    <td style="width:100px;"></td>
+                    <td style="width:200px;">
+                        <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-remove',plain:true" >平仓</a>
+                        <a href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-cancel',plain:true">清仓</a>
+                    </td>
+                    <td>&nbsp;</td>
+                </tr>
+            </table>
+        </div>
+        <table id="user_pos" style="table-layout: fixed;width: 100%;" ></table>
+    </div>
+</div>
+

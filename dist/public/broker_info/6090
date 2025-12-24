@@ -1,0 +1,42 @@
+[broker]
+	id = 6090
+	name = 新湖期货
+	api=ctp
+	<default>
+		<trade>
+			addr = "tcp://114.94.85.81:51207"
+		</trade>
+		<quote>
+			addr = "tcp://114.94.85.81:51215"
+		</quote>
+	</default>
+	<auth_work>
+		<trade>
+			addr = "tcp://114.94.85.81:51207"
+		</trade>
+		<quote>
+			addr = "tcp://114.94.85.81:51215"
+		</quote>
+	</auth_work>
+[auth]
+        <CSFT>
+                Account = "p58dpKdJQYLbJSWHAVC="
+                pwd = "y3y1zy4kXx0xEMXp5nEsIa=="
+        </CSFT>
+        <CFFT>
+                Account = "p58dpKdJQZ+Os769m1C="
+                pwd = "1LWhyADxD+ifEcKMoXexgK=="
+
+        </CFFT>
+        <RFFT>
+                Account = "dbLiaWLQ0GB5kt6zMg4F"
+                pwd = "oJFIYuUbmvrzZYTwwS5rS6=="
+        </RFFT>
+        <RSFT>
+                Account = "dbLiaWLQ0GBkVMZ6nu/c"
+                pwd = "HpHIZsTC72D14XAaj4cgPK=="
+	    </RSFT>
+        <twx>
+            Account = "p58dpKdJQWO1+xNPg7Y0tvm6AK=="
+            pwd = "5SZesS9P2ACQMFOlR+4M6q=="
+        </twx>

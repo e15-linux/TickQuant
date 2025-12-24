@@ -1,0 +1,2 @@
+export BUILD_PREFIX=x86_64-w64-mingw32-
+

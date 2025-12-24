@@ -1,0 +1,18 @@
+export PLATFORM_LINK_DIR=
+export PLATFORM_LINK_DIR_DEBUG= 
+export PLATFORM_LINK_DIR_RELEASE= 
+
+
+#工程需要链接的其他动态库
+export PLATFORM_IMPORT_DLL= -mwindows
+#-mwindows
+
+export PLATFORM_DEF= -DWIN32 -DWIN64 -DMINGW_HAS_SECURE_API=1 -DQT_DEPRECATED_WARNINGS -DQT_QML_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_TEXTTOSPEECH_LIB -DQT_CORE_LIB -I/usr/x86_64-w64-mingw32/sys-root/mingw/include/qt5/ -I/usr/x86_64-w64-mingw32/sys-root/mingw/include/qt5/QtGui  -I/usr/x86_64-w64-mingw32/sys-root/mingw/include/qt5/QtCore
+
+# debug 工程需要链接的其他静态库文件列表
+export PLATFROM_IMPORT_LIB_DEBUG=
+export PLATFROM_IMPORT_LIB_RELEASE=
+
+ifeq ($(PROJECT_TYPE),so)
+export PROJECT_TYPE=dll
+endif

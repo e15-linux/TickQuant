@@ -1,0 +1,213 @@
+<div style="height: 100%;width:100%;">
+<table style="height: 100%;width:100%;">
+<tr class="container" style="height: 100%;width:100%;">
+	<td style="height: 100%;width:100%;">
+		<div id="dia_type" style="width:80%;"></div>
+		<div id="dia_kline" style="height: 100%;width:100%;"></div>
+	</td>
+	<td style="height: 100%;width:400px;" >
+    <div style="height: 100%;width:400px;" >
+      <table id="t_instrument" style="height: 100%;width:100%" class="display" >
+        <thead >
+          <tr>
+            <th>合约</th>
+            <!-- <th>上市日</th> -->
+            <th>过期日</th>
+            <th>名字</th>
+            <th>tick</th>
+            <th>乘数</th>
+          </tr>
+        </thead>
+        </table>
+      </div>
+  </td>
+</tr>	
+</table>
+</div>
+
+
+
+<script type="text/javascript">
+$("#title").text("策略服务器管理");
+$("#user").html(
+`
+<div id="user_strategy"  >
+	<table>
+		<tr>
+			<td>开始日期</td>
+			<td><input type="text" id="day1"></td>
+			<td>结束日期</td>
+			<td><input type="text" id="day2"></td>
+			<td><input type="button" value="设置日期" onclick="set_range();"></td>
+			<td>速度(tick/s)</td>
+			<td><input type="text" id="speed" value="5000"></td>			
+		</tr>
+		<tr>
+			<td>合约ID</td>
+			<td><input type="text" id="ins_id"></td>
+			<td><input type="button" value="测试结果" onclick="data_ctrl();"></td>
+			<td align="center"><input type="button" value="开始测试" onclick="start_strategy();"></td>
+			<td align="right"><input type="button" value="停止测试" onclick="stop_strategy();"></td>
+			<td><div id="test_proc"></div></td>
+			<td align="right"><input type="button" value="调整速度" onclick="set_speed();"></td>
+		</tr>
+	</table>
+</div>
+`
+);
+$("#return").css({"visibility":"visible"});
+$("#user").css({"visibility":"visible"});
+
+
+var ins_info = [];
+
+var t_instrument = $('#t_instrument').DataTable({
+	data: ins_info,
+	columns: [
+		{ data: 'i'},
+//		{ data: 'O'},
+		{ data: 'E'},
+		{ data: 'n'},
+		{ data: 't'},
+		{ data: 'M'}
+	],
+	info: false,
+	ordering:false,
+	paging:false,
+	scrollY: 'calc(100vh - 175px)',
+	select:true
+});
+
+t_instrument.on( 'select', function ( e, dt, type, indexes ) {
+    if ( type === 'row' ) {
+		var data = t_instrument.rows( indexes ).data()[0];
+		var day2 = data.E
+		var day1 = day2 - 10000;
+		$('#ins_id').val(data.i);
+		$('#day1').val(day1);
+		$('#day2').val(day2);
+    }
+} );
+
+
+function on_query_response(data)
+{
+	var dataView = new DataView(data);
+	var parse_obj = new Object();
+	parse_obj.offset = 0;
+	parse_obj.offset_old = 0;
+	parse_obj.len = data.byteLength;
+
+	cmd = e15_cmd_import(parse_obj,data,dataView);
+	json = e15_value_import2(parse_obj,data,dataView);
+
+	on_server_data(json,cmd);
+}
+
+//查询合约
+function show_ins(rsp)
+{
+	product_json = null;
+
+	$.each(rsp,function(i,p){
+		$.each(p.ins ,function(j,ins){
+			ins['t'] = p.pi.t / 10000;
+			ins['M'] = p.pi.M;
+			ins['n'] = p.pi.n;
+			ins_info.push(ins);
+		});
+	});
+	var t = $('#t_instrument').DataTable();
+	t.clear();
+	t.rows.add(ins_info).draw();
+	return;
+}
+
+var chartDom = document.getElementById('dia_kline');
+var myChart =  e15_kline_init( chartDom );
+
+function on_server_data(json,cmd)
+{
+	if( json == null )
+		return;
+	switch( cmd.cmd )
+	{
+	case 47:
+		show_ins(json);
+		break;
+	default:
+		myChart.on_stock_data(json,cmd);
+		break;
+	}
+}
+
+function query_ins()
+{
+	var str = JSON.stringify({"day":0});
+	$.ajax({type:"POST",url:"qry_ins",contentType:"application/json",data: str}); //,xhrFields:{responseType:"arraybuffer"},success:on_query_response}
+	return false;
+}
+
+query_ins();
+
+function ctrl_request(req)
+{
+	if( myChart.dia_info.length < 1 )
+	{
+		alert("没有获取到有效的图表描述");
+		return false;
+	}
+	var day1 = $('#day1').val();
+	var day2 = $('#day2').val();	
+	var ins_id = $('#ins_id').val();
+	var str = JSON.stringify({'id_list':[ins_id],'day':[day1,day2]});
+
+	url = req;
+	$.ajax({type:"POST",url:url,contentType:"application/json",dataType:"json",data: str});
+	return true;
+}
+
+function data_ctrl()
+{
+	if( ctrl_request("dia_data") )
+		myChart.Clear();
+	return false;
+}
+
+function set_speed()
+{
+	var speed = $('#speed').val();
+	var str = JSON.stringify({'speed':speed});
+	$.ajax({type:"POST",url:"speed",contentType:"application/json",dataType:"json",data: str});
+	return false;
+}
+
+function set_range()
+{
+	var day1 = $('#day1').val();
+	var day2 = $('#day2').val();
+	var str = JSON.stringify([day1,day2]);
+	$.ajax({type:"POST",url:"range",contentType:"application/json",dataType:"json",data: str});
+	return false;
+}
+
+function start_strategy()
+{
+	if( ctrl_request("start") )
+		myChart.Clear();
+	return false;
+}
+
+function stop_strategy()
+{
+	ctrl_request("stop");
+	return false;
+}
+
+//查询图表信息
+$.ajax({type:"POST",url:"qry_dia",contentType:"application/json"});
+
+ws_callback = on_server_data;
+
+</script>
+
